@@ -3,274 +3,83 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ABS School - Marksheet Download</title>
+  <title>Marksheet Download - ABS School</title>
   <style>
-    * { box-sizing: border-box; }
     body {
-      margin: 0;
       font-family: Arial, sans-serif;
-      background: #f1f5f9;
-      color: #222;
+      background-color: #f3f7f4;
+      margin: 0;
+      text-align: center;
+      color: #1f2937;
     }
     header {
-      background: #075e35;
-      color: #fff;
-      text-align: center;
-      padding: 18px 12px;
+      background-color: #0b5d2b;
+      color: #ffffff;
+      padding: 20px 15px;
     }
-    header h1 {
-      margin: 0;
-      font-size: 24px;
+    .card {
+      max-width: 420px;
+      margin: 24px auto;
+      background: #ffffff;
+      padding: 24px 20px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
     }
-    header p {
-      margin: 6px 0 0;
-      font-size: 14px;
-      opacity: 0.9;
-    }
-    .container {
-      max-width: 720px;
-      margin: 20px auto;
-      padding: 0 12px;
-    }
-    .search-box {
-      background: #fff;
-      padding: 18px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-    .search-box input {
-      width: 100%;
-      max-width: 280px;
-      padding: 11px 12px;
-      font-size: 16px;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      margin-bottom: 10px;
-    }
+    h2 { color: #0b5d2b; margin-top: 0; }
     .btn {
-      background: #075e35;
-      color: #fff;
-      border: none;
-      padding: 11px 20px;
-      font-size: 15px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .btn-download {
-      background: #0f766e;
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
       margin-top: 14px;
-      width: 100%;
-      padding: 12px;
-      font-size: 16px;
-    }
-    .back-link {
-      display: inline-block;
-      margin-top: 12px;
-      color: #075e35;
+      padding: 13px;
+      background-color: #0b5d2b;
+      color: #ffffff;
       text-decoration: none;
-      font-size: 14px;
-      font-weight: bold;
-    }
-    .error {
-      color: #b91c1c;
-      font-size: 14px;
-      margin: 10px 0 0;
-      font-weight: bold;
-    }
-    .marksheet-card {
-      display: none;
-      background: #fff;
-      margin-top: 20px;
-      padding: 20px;
-      border: 2px solid #075e35;
       border-radius: 8px;
-    }
-    .school-heading {
-      text-align: center;
-      border-bottom: 2px solid #075e35;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-    .school-heading h2 {
-      margin: 0;
-      color: #075e35;
-      font-size: 22px;
-    }
-    .school-heading p {
-      margin: 4px 0 0;
-      font-size: 13px;
-      color: #444;
-    }
-    .student-info {
-      width: 100%;
-      margin-bottom: 14px;
-      font-size: 14px;
-      border-collapse: collapse;
-    }
-    .student-info td {
-      padding: 5px 4px;
-    }
-    table.marks-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    table.marks-table th,
-    table.marks-table td {
-      border: 1px solid #334155;
-      padding: 8px 10px;
-      text-align: left;
-    }
-    table.marks-table th {
-      background: #075e35;
-      color: #fff;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    table.marks-table td.num,
-    table.marks-table th.num {
-      text-align: center;
-    }
-    .summary-row td {
-      font-weight: bold;
-      background: #e2e8f0;
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-    .sign-row {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 38px;
-      font-size: 13px;
+      font-size: 16px;
       font-weight: bold;
     }
-    .sign-row div {
-      border-top: 1px solid #222;
-      padding-top: 4px;
-      min-width: 120px;
-      text-align: center;
+    .btn-outline {
+      background-color: #ffffff;
+      color: #0b5d2b;
+      border: 2px solid #0b5d2b;
     }
-
-    @media print {
-      body { background: #fff; }
-      header, .no-print { display: none !important; }
-      .container {
-        max-width: 100%;
-        margin: 0;
-        padding: 0;
-      }
-      .marksheet-card {
-        display: block !important;
-        margin: 0;
-        border-radius: 0;
-      }
-      @page {
-        size: A4;
-        margin: 12mm;
-      }
+    .btn-back {
+      background-color: #e5e7eb;
+      color: #1f2937;
+      margin-top: 18px;
+    }
+    footer {
+      background-color: #0b5d2b;
+      color: #ffffff;
+      padding: 16px;
+      margin-top: 32px;
+      font-size: 14px;
     }
   </style>
 </head>
 <body>
   <header>
     <h1>ABS School</h1>
-    <p>Online Marksheet Portal</p>
+    <p>ऑनलाइन मार्कशीट पोर्टल</p>
   </header>
 
-  <div class="container">
-    <div class="search-box no-print">
-      <h3 style="margin-top:0;">Apna Marksheet Dekhein</h3>
-      <input type="text" id="rollInput" inputmode="numeric" placeholder="Roll Number daalein (jaise 1 ya 2)">
-      <br>
-      <button class="btn" onclick="showMarksheet()">Marksheet Dekhein</button>
-      <p id="errorMsg" class="error"></p>
-      <a class="back-link" href="index.html">← Home Page par wapas jayein</a>
-    </div>
+  <div class="card">
+    <h2>Class 2 Marksheet PDF</h2>
+    <p>नीचे दिए गए बटन से Class 2 की मार्कशीट PDF देखें या डाउनलोड करें।</p>
 
-    <div id="marksheetCard" class="marksheet-card">
-      <div class="school-heading">
-        <h2>ABS School</h2>
-        <p>Provisional Marksheet (Session: 2025-26)</p>
-      </div>
+    <a class="btn" href="./Class%202%20Individual%20Marksheets%20%E2%80%94%20St.%20Shivnandan%20Aryavart%20Boarding%20School.pdf%20ranesh%20yadav.pdf" target="_blank" rel="noopener">
+      PDF देखें (Open)
+    </a>
+    <a class="btn btn-outline" href="./Class%202%20Individual%20Marksheets%20%E2%80%94%20St.%20Shivnandan%20Aryavart%20Boarding%20School.pdf%20ranesh%20yadav.pdf" download="Class-2-Marksheets.pdf">
+      PDF डाउनलोड करें
+    </a>
 
-      <table class="student-info">
-        <tr>
-          <td><strong>Student Name:</strong> <span id="stName"></span></td>
-          <td style="text-align:right;"><strong>Roll No:</strong> <span id="stRoll"></span></td>
-        </tr>
-        <tr>
-          <td><strong>Class:</strong> <span id="stClass"></span></td>
-          <td style="text-align:right;"><strong>Rank:</strong> <span id="stRank"></span></td>
-        </tr>
-      </table>
-
-      <table class="marks-table">
-        <thead>
-          <tr>
-            <th>Subject</th>
-            <th class="num">Full Marks</th>
-            <th class="num">Marks Obtained</th>
-          </tr>
-        </thead>
-        <tbody id="marksBody"></tbody>
-        <tfoot>
-          <tr class="summary-row">
-            <td>Grand Total</td>
-            <td class="num" id="maxMarks">1000</td>
-            <td class="num" id="stTotal"></td>
-          </tr>
-          <tr class="summary-row">
-            <td>Percentage</td>
-            <td class="num" colspan="2" id="stPercent"></td>
-          </tr>
-          <tr class="summary-row">
-            <td>Result / Division</td>
-            <td class="num" colspan="2" id="stResult"></td>
-          </tr>
-        </tfoot>
-      </table>
-
-      <div class="sign-row">
-        <div>Class Teacher</div>
-        <div>Principal</div>
-      </div>
-
-      <button class="btn btn-download no-print" onclick="window.print()">Download Marksheet (PDF)</button>
-    </div>
+    <a class="btn btn-back" href="index.html">← होमपेज पर वापस जाएं</a>
   </div>
 
-  <script>
-    const subjects = [
-      "English", "Grammar", "Hindi", "Science", "Math",
-      "Social Studies", "Music", "Computer", "GK", "Moral"
-    ];
-    const fullMarksPerSubject = 100;
-    const passMark = 33;
-
-    // Sample data (testing ke liye): baad me yahan asli students ka data bharein
-    const students = [
-      {
-        roll: "1",
-        name: "Sample Student 1",
-        className: "Class 2",
-        marks: {
-          English: 90, Grammar: 88, Hindi: 92, Science: 85, Math: 94,
-          "Social Studies": 87, Music: 91, Computer: 89, GK: 86, Moral: 90
-        }
-      },
-      {
-        roll: "2",
-        name: "Sample Student 2",
-        className: "Class 2",
-        marks: {
-          English: 78, Grammar: 75, Hindi: 80, Science: 72, Math: 76,
-          "Social Studies": 74, Music: 82, Computer: 79, GK: 77, Moral: 81
-        }
-      }
-    ];
-
-    function normalizeRoll(r) {
-      return String(r).trim().replace(/^0+(?=\d)/, "");
-    }
+  <footer>
+    © 2026 ABS School<br>All Rights Reserved
+  </footer>
+</body>
+</html>
